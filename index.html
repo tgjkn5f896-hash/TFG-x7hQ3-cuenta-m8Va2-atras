@@ -539,6 +539,19 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
       }
       grid.appendChild(box);
     }
+    // Keep Monday–Sunday columns, but display the latest week first.
+    const dayCells=Array.from(grid.children).slice(7);
+    const weeks=[];
+    for(let i=0;i<dayCells.length;i+=7){
+      const week=dayCells.slice(i,i+7);
+      if(!week.some(cell=>cell.dataset.date)) continue;
+      while(week.length<7){
+        const blank=document.createElement('div');blank.className='day blank';week.push(blank);
+      }
+      weeks.push(week);
+    }
+    dayCells.forEach(cell=>cell.remove());
+    weeks.reverse().forEach(week=>week.forEach(cell=>grid.appendChild(cell)));
     sec.appendChild(grid);holder.appendChild(sec);
   });
 
