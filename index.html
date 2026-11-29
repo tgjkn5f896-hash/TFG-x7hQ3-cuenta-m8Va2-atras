@@ -343,7 +343,7 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
   const DISPLAY_START = '2026-09-26';
   const START = '2026-09-26';
   const END = '2027-01-15';
-  const TOTAL_HOURS = 421.5;
+  const TOTAL_HOURS = 425;
   const ECTS_TOTAL = 12;
   const HOURS_PER_ECTS = 27;
   const ECTS_TOTAL_HOURS = ECTS_TOTAL * HOURS_PER_ECTS;
@@ -385,7 +385,7 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
     '2026-11-20': {h:4,c:'part',t:'4 h'},
     '2026-11-22': {h:4,c:'part',t:'4 h'},
     '2026-11-24': {h:7.5,c:'full',t:'7,5 h'},
-    '2026-11-29': {h:4,c:'part',t:'4 h'},
+    '2026-11-29': {h:7.5,c:'full',t:'7,5 h'},
     '2026-11-12': {h:4,c:'part',t:'4 h'},
     '2026-11-26': {h:4,c:'part',t:'4 h (Thanksgiving)'},
     '2026-11-27': {h:4,c:'part',t:'4 h'},
@@ -465,7 +465,7 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
     if(s==='2026-11-17' || s==='2026-11-19') return '9:30–13:30 y 16:00–19:30';
     if(s==='2026-11-20' || s==='2026-11-22') return '9:30–13:30';
     if(s==='2026-11-24') return '9:30–13:30 y 16:00–19:30';
-    if(s==='2026-11-29') return '9:30–13:30';
+    if(s==='2026-11-29') return '9:30–13:30 y 16:00–19:30';
     if(s==='2026-11-27') return '9:30–13:30';
     if(s==='2026-12-08' || s==='2026-12-11') return '9:30–13:30 y 16:00–19:30';
     if(s==='2026-12-04' || s==='2026-12-13') return '9:30–13:30';
@@ -589,7 +589,7 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
     if(s==='2026-11-17' || s==='2026-11-19') return 19*60+30;
     if(s==='2026-11-20' || s==='2026-11-22') return 13*60+30;
     if(s==='2026-11-24') return 19*60+30;
-    if(s==='2026-11-29') return 13*60+30;
+    if(s==='2026-11-29') return 19*60+30;
     if(s==='2026-11-27') return 13*60+30;
     if(s==='2026-12-08' || s==='2026-12-11') return 19*60+30;
     if(s==='2026-12-04' || s==='2026-12-13') return 13*60+30;
