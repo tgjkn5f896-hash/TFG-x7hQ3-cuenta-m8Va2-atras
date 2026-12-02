@@ -41,6 +41,7 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
 .blank{border-color:transparent;background:transparent}
 .num{font-size:12px;font-weight:700}
 .tag{font-size:8px;line-height:1.05;color:#5f5f5f;overflow-wrap:anywhere}
+.day.missed .planned-hours{text-decoration:line-through;text-decoration-thickness:1px}
 .full{background:var(--full)} .part{background:var(--part)} .off{background:var(--off)} .dead{background:var(--dead)} .final{background:var(--final)}
 .past{opacity:var(--past-opacity)}
 .today{outline:3px solid var(--today);outline-offset:1px}
@@ -512,12 +513,12 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
     const sec=document.createElement('section'); sec.className='month'; sec.dataset.month=`${y}-${pad(m+1)}`;
     const h=document.createElement('h2'); h.textContent=`${monthNames[m]} ${y}`; sec.appendChild(h);
     const grid=document.createElement('div'); grid.className='grid';
-    ['L','M','X','J','V','S','D'].forEach(x=>{ const e=document.createElement('div');e.className='dow';e.textContent=x;grid.appendChild(e); });
+    ['S','V','J','X','M','L','D'].forEach(x=>{ const e=document.createElement('div');e.className='dow';e.textContent=x;grid.appendChild(e); });
     const count=new Date(y,m+1,0).getDate();
     const displayStartDate=fromKey(DISPLAY_START);
     const isStartMonth=(y===displayStartDate.getFullYear() && m===displayStartDate.getMonth());
     const firstDayNumber=isStartMonth ? displayStartDate.getDate() : 1;
-    let first=(new Date(y,m,firstDayNumber).getDay()+6)%7;
+    let first=new Date(y,m,firstDayNumber).getDay();
     for(let i=0;i<first;i++){ const b=document.createElement('div');b.className='day blank';grid.appendChild(b); }
     for(let n=firstDayNumber;n<=count;n++){
       const d=new Date(y,m,n,12,0,0,0), s=key(d), box=document.createElement('div');
@@ -528,7 +529,14 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
       if(d<today) box.classList.add('past');
       if(s===todayKey) box.classList.add('today');
       const num=document.createElement('span'); num.className='num'; num.textContent=n;
-      const tag=document.createElement('span'); tag.className='tag'; tag.textContent=x.t;
+      const tag=document.createElement('span'); tag.className='tag';
+      const hoursLabel=x.t.match(/\d+(?:[,.]\d+)?\s*h\b/);
+      if(hoursLabel && x.h>0){
+        const hours=document.createElement('span'); hours.className='planned-hours'; hours.textContent=hoursLabel[0];
+        tag.append(document.createTextNode(x.t.slice(0,hoursLabel.index)),hours,document.createTextNode(x.t.slice(hoursLabel.index+hoursLabel[0].length)));
+      }else{
+        tag.textContent=x.t;
+      }
       box.append(num,tag);
       if((Number(records[s])||0)>0){
         const star=document.createElement('span');
@@ -539,7 +547,7 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
       }
       grid.appendChild(box);
     }
-    // Keep Monday–Sunday columns, but display the latest week first.
+    // Build Sunday–Saturday weeks, then reverse both rows and columns.
     const dayCells=Array.from(grid.children).slice(7);
     const weeks=[];
     for(let i=0;i<dayCells.length;i+=7){
@@ -551,7 +559,7 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
       weeks.push(week);
     }
     dayCells.forEach(cell=>cell.remove());
-    weeks.reverse().forEach(week=>week.forEach(cell=>grid.appendChild(cell)));
+    weeks.reverse().forEach(week=>week.reverse().forEach(cell=>grid.appendChild(cell)));
     sec.appendChild(grid);holder.appendChild(sec);
   });
 
@@ -635,6 +643,7 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
       const actual=Math.max(0,Number(records[s])||0);
       const planned=Math.max(0,Number(info(s).h)||0);
       const tolerance=0.01;
+      box.classList.toggle('missed', s<todayKey && planned>0 && actual===0);
 
       const existing=box.querySelector('.worked-star, .worked-check');
       if(existing) existing.remove();
