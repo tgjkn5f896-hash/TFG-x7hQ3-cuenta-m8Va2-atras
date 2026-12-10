@@ -326,7 +326,7 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
     </div>
   </section>
 
-  <div class="footer">📥 Entrega: 15 de enero de 2027<br><br>🎄 Bloque navideño: 19 de diciembre–10 de enero<br><br>🟢 Día completo: 7,5 h (9:30–13:30 y 16:00–19:30)<br><br>🟡 Día parcial: 4 h (9:30–13:30)</div>
+  <div class="footer">📥 Entrega: 15 de enero de 2027<br><br>🎄 Bloque navideño: 19 de diciembre–10 de enero (con jornadas de trabajo planificadas)<br><br>🟢 Día completo: 7,5 h (9:30–13:30 y 16:00–19:30)<br><br>🟡 Día parcial: 4 h (9:30–13:30)</div>
 
   <section class="backup-tools" aria-label="Copia de seguridad">
     <h3>Copia de seguridad</h3>
@@ -344,7 +344,7 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
   const DISPLAY_START = '2026-09-26';
   const START = '2026-09-26';
   const END = '2027-01-15';
-  const TOTAL_HOURS = 424.5;
+  const TOTAL_HOURS = 467;
   const ECTS_TOTAL = 12;
   const HOURS_PER_ECTS = 27;
   const ECTS_TOTAL_HOURS = ECTS_TOTAL * HOURS_PER_ECTS;
@@ -396,7 +396,7 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
     '2026-12-04': {h:4,c:'part',t:'4 h'},
     '2026-12-05': {h:4,c:'off',t:'francés · 4 h'},
     '2026-12-07': {h:0,c:'off',t:'fuera (Puydufou)'},
-    '2026-12-08': {h:7.5,c:'full',t:'7,5 h'},
+    '2026-12-08': {h:4,c:'part',t:'4 h'},
     '2026-12-11': {h:7.5,c:'full',t:'7,5 h'},
     '2026-12-13': {h:4,c:'part',t:'4 h'},
     '2026-12-06': {h:0,c:'off',t:'fuera (dune)'},
@@ -407,7 +407,16 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
     '2026-12-22': {h:4,c:'part',t:'4 h'},
     '2026-12-23': {h:0,c:'dead',t:'Navidad (Dune)'},
     '2027-01-04': {h:0,c:'dead',t:'Navidad (Paseo)'},
-    '2027-01-05': {h:0,c:'dead',t:'Navidad (Paseo)'}
+    '2027-01-05': {h:0,c:'dead',t:'Navidad (Paseo)'},
+    '2026-12-27': {h:4,c:'part',t:'4 h'},
+    '2026-12-28': {h:4,c:'part',t:'4 h'},
+    '2026-12-29': {h:4,c:'part',t:'4 h'},
+    '2026-12-30': {h:4,c:'part',t:'4 h'},
+    '2027-01-02': {h:7.5,c:'full',t:'7,5 h'},
+    '2027-01-03': {h:7.5,c:'full',t:'7,5 h'},
+    '2027-01-07': {h:7.5,c:'full',t:'7,5 h'},
+    '2027-01-08': {h:7.5,c:'full',t:'7,5 h'},
+    '2027-01-06': {h:0,c:'dead',t:'Navidad (Reyes)'}
   };
 
   const pad = n => String(n).padStart(2,'0');
@@ -471,7 +480,8 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
     if(s==='2026-11-24') return '9:30–13:30 y 16:00–19:30';
     if(s==='2026-11-29') return '9:30–13:30 y 16:00–19:30';
     if(s==='2026-11-27') return '9:30–13:30';
-    if(s==='2026-12-08' || s==='2026-12-11') return '9:30–13:30 y 16:00–19:30';
+    if(s==='2026-12-08' || s==='2026-12-27' || s==='2026-12-28' || s==='2026-12-29' || s==='2026-12-30') return '9:30–13:30';
+    if(s==='2026-12-11' || s==='2027-01-02' || s==='2027-01-03' || s==='2027-01-07' || s==='2027-01-08') return '9:30–13:30 y 16:00–19:30';
     if(s==='2026-12-04' || s==='2026-12-13') return '9:30–13:30';
     if(s==='2026-12-01' || s==='2026-12-05') return '9:30–13:30';
     if(s==='2026-12-03') return '9:30–13:30 y 16:00–19:30';
@@ -516,12 +526,12 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
     const sec=document.createElement('section'); sec.className='month'; sec.dataset.month=`${y}-${pad(m+1)}`;
     const h=document.createElement('h2'); h.textContent=`${monthNames[m]} ${y}`; sec.appendChild(h);
     const grid=document.createElement('div'); grid.className='grid';
-    ['S','V','J','X','M','L','D'].forEach(x=>{ const e=document.createElement('div');e.className='dow';e.textContent=x;grid.appendChild(e); });
+    ['L','M','X','J','V','S','D'].forEach(x=>{ const e=document.createElement('div');e.className='dow';e.textContent=x;grid.appendChild(e); });
     const count=new Date(y,m+1,0).getDate();
     const displayStartDate=fromKey(DISPLAY_START);
     const isStartMonth=(y===displayStartDate.getFullYear() && m===displayStartDate.getMonth());
     const firstDayNumber=isStartMonth ? displayStartDate.getDate() : 1;
-    let first=new Date(y,m,firstDayNumber).getDay();
+    let first=(new Date(y,m,firstDayNumber).getDay()+6)%7;
     for(let i=0;i<first;i++){ const b=document.createElement('div');b.className='day blank';grid.appendChild(b); }
     for(let n=firstDayNumber;n<=count;n++){
       const d=new Date(y,m,n,12,0,0,0), s=key(d), box=document.createElement('div');
@@ -550,7 +560,7 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
       }
       grid.appendChild(box);
     }
-    // Build Sunday–Saturday weeks, then reverse both rows and columns.
+    // Build Monday–Sunday weeks, then show newest weeks first.
     const dayCells=Array.from(grid.children).slice(7);
     const weeks=[];
     for(let i=0;i<dayCells.length;i+=7){
@@ -562,7 +572,7 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
       weeks.push(week);
     }
     dayCells.forEach(cell=>cell.remove());
-    weeks.reverse().forEach(week=>week.reverse().forEach(cell=>grid.appendChild(cell)));
+    weeks.reverse().forEach(week=>week.forEach(cell=>grid.appendChild(cell)));
     sec.appendChild(grid);holder.appendChild(sec);
   });
 
@@ -615,7 +625,8 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
     if(s==='2026-11-24') return 19*60+30;
     if(s==='2026-11-29') return 19*60+30;
     if(s==='2026-11-27') return 13*60+30;
-    if(s==='2026-12-08' || s==='2026-12-11') return 19*60+30;
+    if(s==='2026-12-08' || s==='2026-12-27' || s==='2026-12-28' || s==='2026-12-29' || s==='2026-12-30') return 13*60+30;
+    if(s==='2026-12-11' || s==='2027-01-02' || s==='2027-01-03' || s==='2027-01-07' || s==='2027-01-08') return 19*60+30;
     if(s==='2026-12-04' || s==='2026-12-13') return 13*60+30;
     if(s==='2026-12-01' || s==='2026-12-05') return 13*60+30;
     if(s==='2026-12-03') return 19*60+30;
