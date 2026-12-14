@@ -345,7 +345,7 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
   const DISPLAY_END = '2027-01-17';
   const START = '2026-09-26';
   const END = '2027-01-15';
-  const TOTAL_HOURS = 467;
+  const TOTAL_HOURS = 474;
   const ECTS_TOTAL = 12;
   const HOURS_PER_ECTS = 27;
   const ECTS_TOTAL_HOURS = ECTS_TOTAL * HOURS_PER_ECTS;
@@ -404,7 +404,8 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
     '2026-12-10': {h:4,c:'part',t:'4 h'},
     '2026-12-15': {h:7.5,c:'full',t:'7,5 h'},
     '2026-12-18': {h:4,c:'part',t:'4 h'},
-    '2026-12-19': {h:0,c:'dead',t:'Navidad (cumpleaños)'},
+    '2026-12-19': {h:0,c:'dead',t:'fuera (cumpleaños)'},
+    '2026-12-20': {h:0,c:'dead',t:'fuera'},
     '2026-12-21': {h:7.5,c:'full',t:'7,5 h'},
     '2026-12-22': {h:4,c:'part',t:'4 h'},
     '2026-12-23': {h:0,c:'dead',t:'Navidad (Dune)'},
@@ -412,15 +413,15 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
     '2027-01-04': {h:0,c:'dead',t:'Navidad (Paseo)'},
     '2027-01-05': {h:0,c:'dead',t:'Navidad (Paseo)'},
     '2026-12-27': {h:4,c:'part',t:'4 h'},
-    '2026-12-28': {h:4,c:'part',t:'4 h'},
+    '2026-12-28': {h:7.5,c:'full',t:'7,5 h'},
     '2026-12-29': {h:4,c:'part',t:'4 h (javi)'},
-    '2026-12-30': {h:4,c:'part',t:'4 h'},
+    '2026-12-30': {h:7.5,c:'full',t:'7,5 h'},
     '2027-01-02': {h:7.5,c:'full',t:'7,5 h'},
     '2027-01-03': {h:7.5,c:'full',t:'7,5 h'},
     '2027-01-07': {h:7.5,c:'full',t:'7,5 h'},
     '2027-01-08': {h:7.5,c:'full',t:'7,5 h'},
     '2027-01-06': {h:0,c:'dead',t:'Navidad (Reyes)'},
-    '2027-01-09': {h:0,c:'dead',t:'Navidad (francés)'},
+    '2027-01-09': {h:0,c:'dead',t:'francés'},
     '2027-01-16': {h:0,c:'off',t:'francés'},
     '2027-01-17': {h:0,c:'off',t:'sin plan'}
   };
@@ -486,7 +487,8 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
     if(s==='2026-11-24') return '9:30–13:30 y 16:00–19:30';
     if(s==='2026-11-29') return '9:30–13:30 y 16:00–19:30';
     if(s==='2026-11-27') return '9:30–13:30';
-    if(s==='2026-12-08' || s==='2026-12-27' || s==='2026-12-28' || s==='2026-12-29' || s==='2026-12-30') return '9:30–13:30';
+    if(s==='2026-12-08' || s==='2026-12-27' || s==='2026-12-29') return '9:30–13:30';
+    if(s==='2026-12-28' || s==='2026-12-30') return '9:30–13:30 y 16:00–19:30';
     if(s==='2026-12-11' || s==='2027-01-02' || s==='2027-01-03' || s==='2027-01-07' || s==='2027-01-08') return '9:30–13:30 y 16:00–19:30';
     if(s==='2026-12-04' || s==='2026-12-13') return '9:30–13:30';
     if(s==='2026-12-01' || s==='2026-12-05') return '9:30–13:30';
@@ -632,7 +634,8 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
     if(s==='2026-11-24') return 19*60+30;
     if(s==='2026-11-29') return 19*60+30;
     if(s==='2026-11-27') return 13*60+30;
-    if(s==='2026-12-08' || s==='2026-12-27' || s==='2026-12-28' || s==='2026-12-29' || s==='2026-12-30') return 13*60+30;
+    if(s==='2026-12-08' || s==='2026-12-27' || s==='2026-12-29') return 13*60+30;
+    if(s==='2026-12-28' || s==='2026-12-30') return 19*60+30;
     if(s==='2026-12-11' || s==='2027-01-02' || s==='2027-01-03' || s==='2027-01-07' || s==='2027-01-08') return 19*60+30;
     if(s==='2026-12-04' || s==='2026-12-13') return 13*60+30;
     if(s==='2026-12-01' || s==='2026-12-05') return 13*60+30;
