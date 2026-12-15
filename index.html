@@ -229,22 +229,22 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
   .performance-stats{grid-template-columns:1fr}
 }
 
-/* Task annotations: hours stay separate and every note can wrap naturally. */
-.day.has-task{min-height:80px;gap:7px}
-.has-task .tag{display:flex;flex-direction:column;align-items:flex-start;gap:3px;font-size:10px;line-height:1.18;min-width:0}
-.has-task .planned-hours{white-space:nowrap;font-weight:650}
-.task-note{display:block;max-width:100%;overflow-wrap:anywhere;hyphens:auto;color:#414141}
+/* Compact task notes: preserve the original calendar row dimensions. */
+.day.has-task{padding:3px 4px;gap:0}
+.has-task .tag{display:block;font-size:8px;line-height:1.04;min-width:0}
+.has-task .planned-hours{display:block;white-space:nowrap}
+.task-note{display:block;max-width:100%;overflow-wrap:anywhere;hyphens:auto;color:inherit}
 @media(max-width:700px){
-  .day.has-task{min-height:86px;padding:4px;gap:6px}
-  .has-task .tag{font-size:9.5px;line-height:1.2;gap:3px}
+  .day.has-task{padding:3px}
+  .has-task .tag{font-size:7.4px;line-height:1.02}
+  .has-task .task-note{font-size:7.2px}
 }
 @media(max-width:420px){
-  .month{padding:7px}
-  .month .grid{gap:3px}
-  .day.has-task{padding:3px;min-height:90px}
-  .has-task .tag{font-size:9px}
+  .day.has-task{padding:2px}
+  .has-task .tag{font-size:7px;line-height:1.01}
+  .has-task .task-note{font-size:7px}
   .day.has-task.today:after{font-size:6px;right:2px;top:3px}
-  .day.has-task.today .worked-star,.day.has-task.today .worked-check{top:18px;right:3px}
+  .day.has-task.today .worked-star,.day.has-task.today .worked-check{top:12px;right:2px}
 }
 </style>
 </head>
@@ -447,12 +447,13 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
 
   const taskNotes = {
     '2026-12-15': ['(NBR)'],
-    '2026-12-16': ['(NBR)', '(PP)'],
+    '2026-12-16': ['(PP)'],
     '2026-12-17': ['(tabla 2)'],
     '2026-12-18': ['(tabla 3)'],
     '2026-12-21': ['(discusión 5.4)'],
     '2026-12-22': ['(cap 7)'],
-    '2026-12-26': ['(caps. 6 y 8)']
+    '2026-12-26': ['(cap 6)'],
+    '2026-12-27': ['(cap 8)']
   };
 
   const pad = n => String(n).padStart(2,'0');
