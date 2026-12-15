@@ -229,22 +229,16 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
   .performance-stats{grid-template-columns:1fr}
 }
 
-/* Compact task notes: preserve the original calendar row dimensions. */
-.day.has-task{padding:3px 4px;gap:0}
-.has-task .tag{display:block;font-size:8px;line-height:1.04;min-width:0}
+/* Task annotations: same insets and number alignment as all other days. */
+.has-task .tag{display:block;min-width:0;font-size:8px;line-height:1.05}
 .has-task .planned-hours{display:block;white-space:nowrap}
-.task-note{display:block;max-width:100%;overflow-wrap:anywhere;hyphens:auto;color:inherit}
+.task-note{display:block;max-width:100%;overflow-wrap:anywhere;hyphens:none;color:inherit;font-size:7.5px;line-height:1.05}
 @media(max-width:700px){
-  .day.has-task{padding:3px}
-  .has-task .tag{font-size:7.4px;line-height:1.02}
-  .has-task .task-note{font-size:7.2px}
+  .has-task .tag{font-size:7.4px}
+  .has-task .task-note{font-size:7px;line-height:1.05}
 }
-@media(max-width:420px){
-  .day.has-task{padding:2px}
-  .has-task .tag{font-size:7px;line-height:1.01}
-  .has-task .task-note{font-size:7px}
-  .day.has-task.today:after{font-size:6px;right:2px;top:3px}
-  .day.has-task.today .worked-star,.day.has-task.today .worked-check{top:12px;right:2px}
+@media(max-width:380px){
+  .has-task .task-note{font-size:6.5px;line-height:1.02}
 }
 </style>
 </head>
@@ -422,7 +416,7 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
     '2026-12-10': {h:4,c:'part',t:'4 h'},
     '2026-12-15': {h:7.5,c:'full',t:'7,5 h'},
     '2026-12-18': {h:4,c:'part',t:'4 h'},
-    '2026-12-19': {h:0,c:'dead',t:'fuera (cumpleaños)'},
+    '2026-12-19': {h:0,c:'dead',t:'(fuera)'},
     '2026-12-20': {h:0,c:'dead',t:'fuera'},
     '2026-12-21': {h:7.5,c:'full',t:'7,5 h'},
     '2026-12-22': {h:4,c:'part',t:'4 h'},
