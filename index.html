@@ -357,7 +357,7 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
   const DISPLAY_END = '2027-01-17';
   const START = '2026-09-26';
   const END = '2027-01-15';
-  const TOTAL_HOURS = 470.5;
+  const TOTAL_HOURS = 474;
   const ECTS_TOTAL = 12;
   const HOURS_PER_ECTS = 27;
   const ECTS_TOTAL_HOURS = ECTS_TOTAL * HOURS_PER_ECTS;
@@ -415,7 +415,7 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
     '2026-12-06': {h:0,c:'off',t:'fuera (dune)'},
     '2026-12-10': {h:4,c:'part',t:'4 h'},
     '2026-12-15': {h:7.5,c:'full',t:'7,5 h'},
-    '2026-12-18': {h:4,c:'part',t:'4 h'},
+    '2026-12-18': {h:7.5,c:'full',t:'7,5 h'},
     '2026-12-19': {h:0,c:'dead',t:'fuera'},
     '2026-12-20': {h:0,c:'dead',t:'fuera'},
     '2026-12-21': {h:7.5,c:'full',t:'7,5 h'},
@@ -445,11 +445,14 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
     '2026-12-16': ['(NBR)'],
     '2026-12-17': ['(PP)'],
     '2026-12-18': ['(tabla 2)'],
+    '2026-12-19': ['(tabla 3)'],
+    '2026-12-20': ['(tabla 3)'],
     '2026-12-21': ['(tabla 3)'],
-    '2026-12-22': ['(discusión 5.4)'],
-    '2026-12-26': ['(cap 7)'],
-    '2026-12-27': ['(cap 6)'],
-    '2026-12-28': ['(cap 8)']
+    '2026-12-22': ['(tabla 3)'],
+    '2026-12-26': ['(discusión 5.4)'],
+    '2026-12-27': ['(cap 7)'],
+    '2026-12-28': ['(cap 6)'],
+    '2026-12-30': ['(cap 8)']
   };
 
   const pad = n => String(n).padStart(2,'0');
@@ -520,7 +523,7 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
     if(s==='2026-12-01' || s==='2026-12-05') return '9:30–13:30';
     if(s==='2026-12-03') return '9:30–13:30 y 16:00–19:30';
     if(s==='2026-12-15') return '9:30–13:30 y 16:00–19:30';
-    if(s==='2026-12-18') return '9:30–13:30';
+    if(s==='2026-12-18') return '9:30–13:30 y 16:00–19:30';
     if(s==='2026-10-09' || s==='2026-10-23') return '9:30–13:30 y 16:00–19:30';
     if(s==='2026-11-12' || s==='2026-11-26' || s==='2026-12-10') return '9:30–13:30';
     const d=fromKey(s), dow=d.getDay();
@@ -676,7 +679,7 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
     if(s==='2026-12-01' || s==='2026-12-05') return 13*60+30;
     if(s==='2026-12-03') return 19*60+30;
     if(s==='2026-12-15') return 19*60+30;
-    if(s==='2026-12-18') return 13*60+30;
+    if(s==='2026-12-18') return 19*60+30;
     if(s>='2026-10-02'){
       const dow=fromKey(s).getDay();
       if((dow===2 || dow===5) || s==='2026-11-12' || s==='2026-11-26' || s==='2026-12-10') return 13*60+30;
