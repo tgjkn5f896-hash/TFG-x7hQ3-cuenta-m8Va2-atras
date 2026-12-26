@@ -41,6 +41,7 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
 .blank{border-color:transparent;background:transparent}
 .num{font-size:12px;font-weight:700}
 .tag{font-size:8px;line-height:1.05;color:#5f5f5f;overflow-wrap:anywhere}
+.day[data-date='2026-12-31'] .tag{white-space:pre-line}
 .day.missed .planned-hours{text-decoration:line-through;text-decoration-thickness:1px}
 .full{background:var(--full)} .part{background:var(--part)} .off{background:var(--off)} .dead{background:var(--dead)} .final{background:var(--final)}
 .past{opacity:var(--past-opacity)}
@@ -364,7 +365,7 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
   const DISPLAY_END = '2027-01-17';
   const START = '2026-09-26';
   const END = '2027-01-15';
-  const TOTAL_HOURS = 484.5;
+  const TOTAL_HOURS = 492.5;
   const ECTS_TOTAL = 12;
   const HOURS_PER_ECTS = 27;
   const ECTS_TOTAL_HOURS = ECTS_TOTAL * HOURS_PER_ECTS;
@@ -433,14 +434,16 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
     '2027-01-05': {h:0,c:'dead',t:'Navidad (Paseo)'},
     '2026-12-26': {h:7.5,c:'full',t:'7,5 h'},
     '2026-12-27': {h:7.5,c:'full',t:'7,5 h'},
-    '2026-12-28': {h:7.5,c:'full',t:'7,5 h'},
-    '2026-12-29': {h:0,c:'dead',t:'Navidad (javi)'},
-    '2026-12-30': {h:4,c:'part',t:'4 h'},
+    '2026-12-28': {h:4,c:'part',t:'4 h'},
+    '2026-12-29': {h:2,c:'part',t:'2 h (javi)'},
+    '2026-12-30': {h:7.5,c:'full',t:'7,5 h'},
+    '2026-12-31': {h:4,c:'dead',t:'4 h\nAño Nuevo'},
+    '2027-01-01': {h:0,c:'dead',t:'Año Nuevo'},
     '2027-01-02': {h:7.5,c:'full',t:'7,5 h'},
     '2027-01-03': {h:7.5,c:'full',t:'7,5 h'},
     '2027-01-07': {h:7.5,c:'full',t:'7,5 h'},
     '2027-01-08': {h:7.5,c:'full',t:'7,5 h'},
-    '2027-01-06': {h:0,c:'dead',t:'Navidad (Reyes)'},
+    '2027-01-06': {h:2,c:'part',t:'2 h (Reyes)'},
     '2027-01-09': {h:0,c:'dead',t:'francés'},
     '2027-01-12': {h:4,c:'final',t:'colchón · 4 h'},
     '2027-01-15': {h:4,c:'final',t:'colchón · 4 h'},
@@ -455,12 +458,13 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
     '2026-12-19': ['(tabla 2)'],
     '2026-12-20': ['(tabla 2)'],
     '2026-12-21': ['(tabla 2)'],
-    '2026-12-22': ['(tabla 3)'],
-    '2026-12-26': ['(tabla 3)'],
-    '2026-12-27': ['(disc 5.4)'],
-    '2026-12-28': ['(cap 7)'],
-    '2026-12-30': ['(cap 6)'],
-    '2027-01-02': ['(cap 8)']
+    '2026-12-22': ['(tabla 2)'],
+    '2026-12-26': ['(remates y tabla 3)'],
+    '2026-12-27': ['(tabla 3)'],
+    '2026-12-28': ['(disc 5.4)'],
+    '2026-12-30': ['(cap 7)'],
+    '2027-01-02': ['(cap 6)'],
+    '2027-01-03': ['(cap 8)']
   };
 
   const pad = n => String(n).padStart(2,'0');
@@ -505,6 +509,8 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
   }
 
   function sessionSchedule(s){
+    if(s==='2026-12-29' || s==='2027-01-06') return '9:30–11:30';
+    if(s==='2026-12-31') return '9:30–13:30';
     if(s==='2026-10-05') return '10:30–13:30 y 16:00–19:30';
     if(s==='2026-10-06') return '9:30–13:30 y 16:00–19:30';
     if(s==='2026-10-07') return '9:30–13:30 y 16:00–19:30';
@@ -524,9 +530,9 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
     if(s==='2026-11-24') return '9:30–13:30 y 16:00–19:30';
     if(s==='2026-11-29') return '9:30–13:30 y 16:00–19:30';
     if(s==='2026-11-27') return '9:30–13:30';
-    if(s==='2026-12-08' || s==='2026-12-30') return '9:30–13:30';
+    if(s==='2026-12-08' || s==='2026-12-28') return '9:30–13:30';
     if(s==='2026-12-26' || s==='2026-12-27') return '9:30–13:30 y 16:00–19:30';
-    if(s==='2026-12-28') return '9:30–13:30 y 16:00–19:30';
+    if(s==='2026-12-30') return '9:30–13:30 y 16:00–19:30';
     if(s==='2026-12-11' || s==='2027-01-02' || s==='2027-01-03' || s==='2027-01-07' || s==='2027-01-08') return '9:30–13:30 y 16:00–19:30';
     if(s==='2026-12-04' || s==='2026-12-13') return '9:30–13:30';
     if(s==='2026-12-01' || s==='2026-12-05') return '9:30–13:30';
@@ -669,6 +675,8 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
   }
 
   function sessionEndMinutes(s){
+    if(s==='2026-12-29' || s==='2027-01-06') return 11*60+30;
+    if(s==='2026-12-31') return 13*60+30;
     const p=Math.max(0,info(s).h);
     if(p<=0) return null;
     if(s==='2026-10-06') return 19*60+30;
@@ -689,9 +697,9 @@ button.active{background:#2d2d2d;color:white;border-color:#2d2d2d}
     if(s==='2026-11-24') return 19*60+30;
     if(s==='2026-11-29') return 19*60+30;
     if(s==='2026-11-27') return 13*60+30;
-    if(s==='2026-12-08' || s==='2026-12-30') return 13*60+30;
+    if(s==='2026-12-08' || s==='2026-12-28') return 13*60+30;
     if(s==='2026-12-26' || s==='2026-12-27') return 19*60+30;
-    if(s==='2026-12-28') return 19*60+30;
+    if(s==='2026-12-30') return 19*60+30;
     if(s==='2026-12-11' || s==='2027-01-02' || s==='2027-01-03' || s==='2027-01-07' || s==='2027-01-08') return 19*60+30;
     if(s==='2026-12-04' || s==='2026-12-13') return 13*60+30;
     if(s==='2026-12-01' || s==='2026-12-05') return 13*60+30;
